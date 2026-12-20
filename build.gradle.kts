@@ -91,6 +91,7 @@ neoForge {
 sourceSets {
     main {
         resources.srcDir("src/generated/resources")
+        resources.exclude(".cache/**")
     }
 }
 
@@ -132,6 +133,13 @@ repositories {
         }
     }
     maven {
+        name = "Modrinth"
+        url = uri("https://api.modrinth.com/maven")
+        content {
+            includeGroup("maven.modrinth")
+        }
+    }
+    maven {
         url = uri("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/")
         content {
             includeGroup("software.bernie.geckolib")
@@ -163,12 +171,18 @@ dependencies {
     compileOnlyApi(("team.lodestar.lodestone:lodestone:${property("minecraft_version")}-${property("lodestone_version")}"))
     runtimeOnly(("team.lodestar.lodestone:lodestone:${property("minecraft_version")}-${property("lodestone_version")}"))
 
-    compileOnly(("curse.maven:farmers-delight-398521:8001010"))
-    localRuntime(("curse.maven:farmers-delight-398521:8001010"))
-    ///compileOnly(("vectorwing.farmersdelight:FarmersDelight:1.21.1-1.3.0-rc2"))
-    ///localRuntime(("vectorwing.farmersdelight:FarmersDelight:1.21.1-1.3.0-rc2"))
+    compileOnly(("maven.modrinth:farmers-delight:1.21.1-1.3.4"))
+    localRuntime(("maven.modrinth:farmers-delight:1.21.1-1.3.4"))
 
     localRuntime(("curse.maven:appleskin-248787:5586600"))
+    localRuntime(("maven.modrinth:advanced-loot-info:${property("advanced_loot_info_version")}"))
+    localRuntime(("maven.modrinth:advanced-core-info:${property("advanced_core_info_version")}"))
+    localRuntime(("curse.maven:create-328085:${property("create_curseforge_file_id")}"))
+    localRuntime(("maven.modrinth:alltuttasneeds:${property("alltuttasneeds_version")}"))
+    localRuntime(("maven.modrinth:my-nethers-delight:${property("my_nethers_delight_version")}"))
+
+    localRuntime(("maven.modrinth:no-mans-land:1.6.5"))
+    localRuntime(("maven.modrinth:biolith:EAjbdreT"))
 }
 
 val generateModMetadata by tasks.registering(ProcessResources::class) {

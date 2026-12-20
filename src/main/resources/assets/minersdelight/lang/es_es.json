@@ -6,6 +6,7 @@
   "block.minersdelight.gossypium": "Gossypium",
   "block.minersdelight.potted_gossypium": "Gossypium en maceta",
   "block.minersdelight.sticky_basket": "Cesta pegajosa",
+  "block.minersdelight.sticky_basket.too_sticky": "¡Está demasiado pegajosa para meter la mano!",
   "block.minersdelight.stuffed_squid": "Calamar relleno",
   "block.minersdelight.wild_cave_carrots": "Zanahoria cavernaria silvestre",
 
@@ -62,6 +63,7 @@
   "item.minersdelight.glow_ink_pasta": "Pasta con tinta luminosa",
   "item.minersdelight.glow_squid": "Calamar luminoso",
   "item.minersdelight.golden_nutritional_bar": "Barra nutricional dorada",
+  "item.minersdelight.hot_cocoa_cup": "Chocolate caliente en taza",
   "item.minersdelight.improvised_barbecue_stick": "Brocheta improvisada",
   "item.minersdelight.insect_sandwich": "Sándwich de insectos",
   "item.minersdelight.insect_stew": "Estofado de insectos",
@@ -75,7 +77,6 @@
   "item.minersdelight.onion_soup_cup": "Sopa de cebolla en taza",
   "item.minersdelight.pasta_with_veggieballs": "Pasta con albóndigas veganas",
   "item.minersdelight.plate_of_glazed_arachnid_limbs": "Plato de extremidad arácnida glaseada",
-  "item.minersdelight.powder_snow_cup": "Taza con nieve polvo",
   "item.minersdelight.pumpkin_soup_cup": "Sopa de calabaza en taza",
   "item.minersdelight.rabbit_stew_cup": "Estofado de conejo en taza",
   "item.minersdelight.seasoned_arthropods": "Artrópodos sazonados",
@@ -84,6 +85,7 @@
   "item.minersdelight.spider_leg": "Pata de araña",
   "item.minersdelight.squid": "Calamar",
   "item.minersdelight.squid_sandwich": "Sándwich de calamar",
+  "item.minersdelight.suspicious_stew_cup": "Estofado sospechoso en taza",
   "item.minersdelight.takoyaki": "Takoyaki",
   "item.minersdelight.tentacles": "Tentáculos",
   "item.minersdelight.tentacles_on_a_stick": "Brocheta de Tentáculos",
@@ -102,5 +104,10 @@
   "block.minersdelight.fake_meatloaf": "Pastel de carne falso",
   "item.minersdelight.plate_of_fake_meatloaf": "Plato de pastel de carne falso",
 
-  "farmersdelight.tooltip.honey_bar": "¡Con relleno de miel!"
+  "farmersdelight.tooltip.honey_bar": "¡Con relleno de miel!",
+  "tooltip.minersdelight.copper_pot.cups": "Porciones almacenadas: %s",
+  "tooltip.minersdelight.copper_pot.full_servings": "Porciones completas almacenadas: %s",
+  "tooltip.minersdelight.copper_pot.remaining_cups": "Porciones restantes: %s",
+  "tooltip.minersdelight.copper_pot.serve_into": "Servir en: %s",
+  "tooltip.minersdelight.copper_pot.container_count": "%s× %s"
 }

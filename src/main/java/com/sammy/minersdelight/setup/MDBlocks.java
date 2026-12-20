@@ -20,7 +20,7 @@ public class MDBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, MinersDelightMod.MODID);
 
     public static final Supplier<Block> COPPER_POT = BLOCKS.register("copper_pot",
-            () -> new CopperPotBlock(LodestoneBlockProperties.of().setCutoutRenderType().needsPickaxe().strength(2.25F).sound(SoundType.COPPER)));
+            () -> new CopperPotBlock(LodestoneBlockProperties.of().setCutoutRenderType().addTag(BlockTags.MINEABLE_WITH_PICKAXE).strength(2.25F).sound(SoundType.COPPER)));
 
     public static final Supplier<Block> STICKY_BASKET = BLOCKS.register("sticky_basket",
             () -> new StickyBasketBlock(LodestoneBlockProperties.of().setCutoutRenderType().needsAxe().strength(1.5F).sound(SoundType.BAMBOO_WOOD)));
@@ -35,7 +35,7 @@ public class MDBlocks {
             () -> new GlazedArachnidLimbsFeastBlock(LodestoneBlockProperties.copy(Blocks.CAKE).needsAxe()));
 
     public static final Supplier<Block> WILD_CAVE_CARROTS = BLOCKS.register("wild_cave_carrots",
-            () -> new WildCaveCarrotBlock(LodestoneBlockProperties.copy(Blocks.TALL_GRASS).addTags(BlockTags.SMALL_FLOWERS, ModTags.Blocks.WILD_CROPS, ModTags.Blocks.COMPOST_ACTIVATORS).randomTicks().setCutoutRenderType()));
+            () -> new WildCaveCarrotBlock(LodestoneBlockProperties.copy(Blocks.TALL_GRASS).addTags(BlockTags.SMALL_FLOWERS, ModTags.Blocks.WILD_CROPS).randomTicks().setCutoutRenderType()));
 
     public static final Supplier<Block> CAVE_CARROTS = BLOCKS.register("cave_carrots",
             () -> new CaveCarrotBlock(LodestoneBlockProperties.copy(Blocks.CARROTS).addTags(BlockTags.CROPS, MDTags.CAVE_CARROTS_CROP_BLOCK).setCutoutRenderType()));
@@ -45,7 +45,7 @@ public class MDBlocks {
 
     public static final DeferredHolder<Block, Block> GOSSYPIUM = BLOCKS.register("gossypium",
             () -> new GossypiumFlowerBlock(LodestoneBlockProperties.copy(Blocks.TALL_GRASS)
-                    .addTag(ModTags.Blocks.WILD_CROPS)
+                    .addTags(BlockTags.SMALL_FLOWERS)
                     .setCutoutRenderType()));
 
     public static final DeferredHolder<Block, Block> POTTED_GOSSYPIUM = BLOCKS.register("potted_gossypium",

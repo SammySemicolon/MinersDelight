@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cave_carrot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:vegetables/cave_carrot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_edible_mushroom": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#nomansland:edible_mushrooms"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minersdelight:nomansland/cooking/cave_soup"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cave_carrot",
+      "has_edible_mushroom"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minersdelight:nomansland/cooking/cave_soup"
+    ]
+  }
+}

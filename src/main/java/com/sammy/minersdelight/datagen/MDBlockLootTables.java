@@ -6,21 +6,25 @@ import com.sammy.minersdelight.setup.MDBlocks;
 import com.sammy.minersdelight.setup.MDItems;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.*;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.*;
 import net.minecraft.data.loot.*;
 import net.minecraft.resources.*;
 import net.minecraft.world.flag.*;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.storage.loot.*;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.*;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.neoforged.neoforge.registries.*;
 import vectorwing.farmersdelight.common.block.FeastBlock;
 
@@ -102,18 +106,19 @@ public class MDBlockLootTables extends LootTableProvider {
         }
 
         protected void createCaveCarrotCropTable(Block block) {
-            LootTable.Builder builder = LootTable.lootTable();
-            LootPool.Builder fullyGrown = LootPool.lootPool().when(ExplosionCondition.survivesExplosion())
+            LootItemBlockStatePropertyCondition.Builder mature = LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                    .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CaveCarrotBlock.AGE, 3));
+            var fortune = this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+            LootPool.Builder baseCrop = LootPool.lootPool()
+                    .add(LootItem.lootTableItem(MDItems.CAVE_CARROT.get()));
+            LootPool.Builder extraCrop = LootPool.lootPool().when(mature)
                     .add(LootItem.lootTableItem(MDItems.CAVE_CARROT.get())
-                            .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                                    .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CaveCarrotBlock.AGE, 3)))
-                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 4))));
-            LootPool.Builder notFullyGrown = LootPool.lootPool().when(ExplosionCondition.survivesExplosion())
-                    .add(LootItem.lootTableItem(MDItems.CAVE_CARROT.get())
-                            .when(InvertedLootItemCondition.invert(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                                    .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CaveCarrotBlock.AGE, 3))))
-                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))));
-            add(block, builder.withPool(fullyGrown).withPool(notFullyGrown));
+                            .apply(ApplyBonusCount.addBonusBinomialDistributionCount(fortune, 0.5F, 1)));
+            LootPool.Builder copperCarrot = LootPool.lootPool().when(mature)
+                    .add(LootItem.lootTableItem(MDItems.COPPER_CARROT.get())
+                            .when(LootItemRandomChanceCondition.randomChance(0.0005F)));
+            add(block, LootTable.lootTable().apply(ApplyExplosionDecay.explosionDecay())
+                    .withPool(baseCrop).withPool(extraCrop).withPool(copperCarrot));
         }
 
         //This removes the error that's thrown if some blocks lack a loot table generated via datagen

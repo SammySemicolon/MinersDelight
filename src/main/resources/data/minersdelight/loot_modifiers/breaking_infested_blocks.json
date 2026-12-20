@@ -10,8 +10,10 @@
 			"chance" : 0.35
 		},
 		{
-			"condition": "neoforge:can_tool_perform_action",
-			"action": "pickaxe_dig"
+			"condition": "minecraft:match_tool",
+			"predicate": {
+				"items": "#minecraft:pickaxes"
+			}
 		}
 	],
 	"item": "minersdelight:silverfish_eggs",

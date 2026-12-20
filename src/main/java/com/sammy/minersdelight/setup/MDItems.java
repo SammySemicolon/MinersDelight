@@ -3,16 +3,15 @@ package com.sammy.minersdelight.setup;
 import com.sammy.minersdelight.*;
 import com.sammy.minersdelight.content.item.*;
 import net.minecraft.core.registries.*;
-import net.minecraft.sounds.*;
 import net.minecraft.world.food.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.material.*;
 import net.neoforged.neoforge.registries.*;
 import team.lodestar.lodestone.systems.item.*;
 import vectorwing.farmersdelight.common.*;
 import vectorwing.farmersdelight.common.item.*;
 
+import java.util.*;
 import java.util.function.*;
 
 import static com.sammy.minersdelight.MinersDelightMod.*;
@@ -20,6 +19,10 @@ import static com.sammy.minersdelight.MinersDelightMod.*;
 public class MDItems {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM, MODID);
+
+    static {
+        ITEMS.addAlias(path("powder_snow_cup"), path("copper_cup"));
+    }
 
     public static LodestoneItemProperties DEFAULT_PROPERTIES() {
         return new LodestoneItemProperties(MDCreativeTabs.CONTENT);
@@ -42,7 +45,7 @@ public class MDItems {
     }
 
     public static DeferredHolder<Item, ConsumableItem> registerBowlFood(String name, FoodProperties foodProperties, boolean hasFoodEffectTooltip) {
-        return register(name, BOWL_PROPERTIES().food(foodProperties), p -> new ConsumableItem(p.stacksTo(16).craftRemainder(Items.BOWL), hasFoodEffectTooltip));
+        return register(name, BOWL_PROPERTIES().food(foodProperties), p -> new ServedFoodItem(p, hasFoodEffectTooltip));
     }
 
     public static <T extends Item> DeferredHolder<Item, T> register(String name, FoodProperties foodProperties, Function<LodestoneItemProperties, T> function) {
@@ -58,14 +61,14 @@ public class MDItems {
         return ITEMS.register(name, () -> function.apply(properties));
     }
 
-    public static final DeferredHolder<Item, BlockItem> COPPER_POT = register("copper_pot", DEFAULT_PROPERTIES(), (p) -> new BlockItem(MDBlocks.COPPER_POT.get(), p));
+    public static final DeferredHolder<Item, CopperPotItem> COPPER_POT = register("copper_pot", DEFAULT_PROPERTIES().stacksTo(1), (p) -> new CopperPotItem(MDBlocks.COPPER_POT.get(), p));
     public static final DeferredHolder<Item, BlockItem> STICKY_BASKET = register("sticky_basket", DEFAULT_PROPERTIES(), (p) -> new BlockItem(MDBlocks.STICKY_BASKET.get(), p));
     public static final DeferredHolder<Item, BlockItem> CAVE_CARROT_CRATE = register("cave_carrot_crate", DEFAULT_PROPERTIES(), (p) -> new BlockItem(MDBlocks.CAVE_CARROT_CRATE.get(), p));
 
     public static final DeferredHolder<Item, CopperCupItem> COPPER_CUP = register("copper_cup", CUP_PROPERTIES(), (p) -> new CopperCupItem(Fluids.EMPTY, p));
-    public static final DeferredHolder<Item, CopperCupItem> WATER_CUP = register("water_cup", CUP_PROPERTIES().stacksTo(1), (p) -> new CopperCupItem(Fluids.WATER, p.craftRemainder(COPPER_CUP.get())));
-    public static final DeferredHolder<Item, MilkCupItem> MILK_CUP = register("milk_cup", CUP_PROPERTIES().stacksTo(1), p -> new MilkCupItem(p.craftRemainder(COPPER_CUP.get())));
-    public static final DeferredHolder<Item, SolidCupItem> POWDERED_SNOW_CUP = register("powder_snow_cup", CUP_PROPERTIES().stacksTo(1), (p) -> new SolidCupItem(Blocks.POWDER_SNOW, SoundEvents.BUCKET_EMPTY_POWDER_SNOW, p.craftRemainder(COPPER_CUP.get())));
+    public static final DeferredHolder<Item, CopperCupItem> WATER_CUP = register("water_cup", CUP_PROPERTIES(), (p) -> new CopperCupItem(Fluids.WATER, p.craftRemainder(COPPER_CUP.get())));
+    public static final DeferredHolder<Item, MilkCupItem> MILK_CUP = register("milk_cup", CUP_PROPERTIES(), p -> new MilkCupItem(p.craftRemainder(COPPER_CUP.get())));
+    public static final DeferredHolder<Item, CopperCupHotCocoaItem> HOT_COCOA_CUP = register("hot_cocoa_cup", CUP_PROPERTIES(), p -> new CopperCupHotCocoaItem(p.craftRemainder(COPPER_CUP.get())));
 
     public static final DeferredHolder<Item, BlockItem> WILD_CAVE_CARROTS = register("wild_cave_carrots", p -> new BlockItem(MDBlocks.WILD_CAVE_CARROTS.get(), p));
     public static final DeferredHolder<Item, Item> GOSSYPIUM = register("gossypium", p -> new BlockItem(MDBlocks.GOSSYPIUM.get(), p));
@@ -142,5 +145,8 @@ public class MDItems {
     public static final DeferredHolder<Item, CopperCupFoodItem> CAVE_SOUP_CUP = registerCupFood("cave_soup_cup", MDFoodValues.CAVE_SOUP);
     public static final DeferredHolder<Item, CopperCupFoodItem> BAT_SOUP_CUP = registerCupFood("bat_soup_cup", MDFoodValues.BAT_SOUP);
     public static final DeferredHolder<Item, CopperCupFoodItem> INSECT_STEW_CUP = registerCupFood("insect_stew_cup", MDFoodValues.INSECT_STEW);
+    public static final DeferredHolder<Item, SuspiciousStewCupItem> SUSPICIOUS_STEW_CUP = register("suspicious_stew_cup", CUP_PROPERTIES().stacksTo(1).food(MDFoodValues.createCupFoodProperties(Foods.SUSPICIOUS_STEW)), p -> new SuspiciousStewCupItem(p.craftRemainder(COPPER_CUP.get())));
+
+    public static final List<DeferredHolder<Item, ? extends Item>> DATAGEN_ITEMS = List.copyOf(ITEMS.getEntries());
 
 }

@@ -21,6 +21,8 @@ public class StickyBasketBlockEntity extends RandomizableContainerBlockEntity im
 {
     private NonNullList<ItemStack> items = NonNullList.withSize(27, ItemStack.EMPTY);
     private int transferCooldown = -1;
+    private int openCount;
+    private long webRepairTime = -1;
 
     public StickyBasketBlockEntity(BlockPos pos, BlockState state) {
         super(MDBlockEntities.STICKY_BASKET.get(), pos, state);
@@ -34,6 +36,7 @@ public class StickyBasketBlockEntity extends RandomizableContainerBlockEntity im
             ContainerHelper.loadAllItems(compound, this.items, registries);
         }
         this.transferCooldown = compound.getInt("TransferCooldown");
+        this.webRepairTime = compound.contains("WebRepairTime", Tag.TAG_LONG) ? compound.getLong("WebRepairTime") : -1;
     }
 
     @Override
@@ -44,6 +47,45 @@ public class StickyBasketBlockEntity extends RandomizableContainerBlockEntity im
         }
 
         compound.putInt("TransferCooldown", this.transferCooldown);
+        if (this.webRepairTime >= 0) {
+            compound.putLong("WebRepairTime", this.webRepairTime);
+        }
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (this.level == null || this.level.isClientSide) {
+            return;
+        }
+
+        BlockState state = this.getBlockState();
+        if (state.getValue(StickyBasketBlock.WATERLOGGED)) {
+            this.setWebRepairTime(-1);
+            if (state.getValue(StickyBasketBlock.WEBBED)) {
+                this.level.setBlock(this.worldPosition, state.setValue(StickyBasketBlock.WEBBED, false), 3);
+            }
+        } else if (!state.getValue(StickyBasketBlock.WEBBED)) {
+            if (this.webRepairTime < 0) {
+                ((StickyBasketBlock) state.getBlock()).scheduleWebRepair(this.level, this.worldPosition, state);
+            } else {
+                this.level.scheduleTick(this.worldPosition, state.getBlock(),
+                        (int) Math.max(1, this.webRepairTime - this.level.getGameTime()));
+            }
+        } else {
+            this.setWebRepairTime(-1);
+        }
+    }
+
+    long getWebRepairTime() {
+        return this.webRepairTime;
+    }
+
+    void setWebRepairTime(long repairTime) {
+        if (this.webRepairTime != repairTime) {
+            this.webRepairTime = repairTime;
+            this.setChanged();
+        }
     }
 
     @Override
@@ -85,6 +127,28 @@ public class StickyBasketBlockEntity extends RandomizableContainerBlockEntity im
     @Override
     protected AbstractContainerMenu createMenu(int id, Inventory player) {
         return ChestMenu.threeRows(id, player, this);
+    }
+
+    public boolean isInventoryOpen() {
+        return this.openCount > 0;
+    }
+
+    @Override
+    public void startOpen(Player player) {
+        if (this.level != null && !this.remove && !player.isSpectator()) {
+            this.openCount++;
+            this.setWebRepairTime(-1);
+        }
+    }
+
+    @Override
+    public void stopOpen(Player player) {
+        if (this.level != null && !this.remove && !player.isSpectator()) {
+            this.openCount = Math.max(0, this.openCount - 1);
+            if (this.openCount == 0 && this.getBlockState().getBlock() instanceof StickyBasketBlock stickyBasket) {
+                stickyBasket.scheduleWebRepair(this.level, this.worldPosition, this.getBlockState());
+            }
+        }
     }
 
     @Override

@@ -15,6 +15,10 @@
     "farmersdelight:fish_stew": {
       "cup_variant": "minersdelight:fish_stew_cup"
     },
+    "farmersdelight:hot_cocoa": {
+      "cup_count": 1,
+      "cup_variant": "minersdelight:hot_cocoa_cup"
+    },
     "farmersdelight:noodle_soup": {
       "cup_variant": "minersdelight:noodle_soup_cup"
     },
@@ -31,21 +35,24 @@
       "cup_variant": "minersdelight:beetroot_soup_cup"
     },
     "minecraft:bucket": {
+      "cup_count": 4,
       "cup_variant": "minersdelight:copper_cup"
     },
     "minecraft:milk_bucket": {
+      "cup_count": 4,
       "cup_variant": "minersdelight:milk_cup"
     },
     "minecraft:mushroom_stew": {
       "cup_variant": "minersdelight:mushroom_stew_cup"
     },
-    "minecraft:powder_snow_bucket": {
-      "cup_variant": "minersdelight:powder_snow_cup"
-    },
     "minecraft:rabbit_stew": {
       "cup_variant": "minersdelight:rabbit_stew_cup"
     },
+    "minecraft:suspicious_stew": {
+      "cup_variant": "minersdelight:suspicious_stew_cup"
+    },
     "minecraft:water_bucket": {
+      "cup_count": 4,
       "cup_variant": "minersdelight:water_cup"
     },
     "minersdelight:bat_soup": {

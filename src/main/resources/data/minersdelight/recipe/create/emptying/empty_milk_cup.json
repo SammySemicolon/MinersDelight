@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:emptying",
+  "ingredients": [
+    {
+      "item": "minersdelight:milk_cup"
+    }
+  ],
+  "results": [
+    {
+      "id": "minersdelight:copper_cup"
+    },
+    {
+      "amount": 250,
+      "id": "minecraft:milk"
+    }
+  ]
+}

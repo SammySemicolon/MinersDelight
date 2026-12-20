@@ -2,6 +2,23 @@
 	"type": "farmersdelight:add_item",
 	"conditions": [
 		{
+			"condition": "minecraft:any_of",
+			"terms": [
+				{
+					"condition": "neoforge:loot_table_id",
+					"loot_table_id": "minecraft:entities/bee"
+				},
+				{
+					"condition": "neoforge:loot_table_id",
+					"loot_table_id": "minecraft:entities/silverfish"
+				},
+				{
+					"condition": "neoforge:loot_table_id",
+					"loot_table_id": "minecraft:entities/endermite"
+				}
+			]
+		},
+		{
 			"condition": "minecraft:entity_properties",
 			"entity": "attacker",
 			"predicate": {

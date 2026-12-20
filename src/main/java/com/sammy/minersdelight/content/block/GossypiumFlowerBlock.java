@@ -1,7 +1,7 @@
 package com.sammy.minersdelight.content.block;
 
+import com.sammy.minersdelight.setup.*;
 import net.minecraft.core.*;
-import net.minecraft.tags.*;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.item.context.*;
 import net.minecraft.world.level.*;
@@ -14,13 +14,13 @@ import static com.sammy.minersdelight.content.block.WildCaveCarrotBlock.*;
 
 public class GossypiumFlowerBlock extends FlowerBlock {
     public GossypiumFlowerBlock(Properties properties) {
-        super(MobEffects.DIG_SPEED, 10, properties);
+        super(MobEffects.DIG_SPEED, 4, properties);
         this.registerDefaultState(this.getStateDefinition().any().setValue(STONE, false));
     }
 
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-        return state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.DIRT) || state.is(BlockTags.SAND);
+        return state.is(MDTags.CAVE_CARROT_PLANTABLE_ON);
     }
 
     @Override
@@ -41,11 +41,8 @@ public class GossypiumFlowerBlock extends FlowerBlock {
         if (state.is(Blocks.AIR)) {
             return state;
         }
-        if (pFacing == Direction.DOWN && pFacingState.is(BlockTags.BASE_STONE_OVERWORLD)) {
-            state.setValue(STONE, true);
-        }
-        else {
-            state.setValue(STONE, false);
+        if (pFacing == Direction.DOWN) {
+            return modifyState(pLevel, state, pCurrentPos);
         }
         return state;
     }

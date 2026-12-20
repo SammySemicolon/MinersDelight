@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:milk_bucket"
+    },
+    {
+      "item": "minersdelight:copper_cup"
+    },
+    {
+      "item": "minersdelight:copper_cup"
+    },
+    {
+      "item": "minersdelight:copper_cup"
+    },
+    {
+      "item": "minersdelight:copper_cup"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "minersdelight:milk_cup"
+  }
+}

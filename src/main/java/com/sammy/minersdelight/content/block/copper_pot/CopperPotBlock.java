@@ -22,7 +22,6 @@ import net.neoforged.neoforge.items.*;
 import vectorwing.farmersdelight.common.block.state.*;
 import vectorwing.farmersdelight.common.registry.*;
 import vectorwing.farmersdelight.common.tag.*;
-import vectorwing.farmersdelight.common.utility.*;
 
 import javax.annotation.*;
 import java.util.*;
@@ -39,7 +38,7 @@ public class CopperPotBlock extends BaseEntityBlock implements SimpleWaterlogged
 	protected static final VoxelShape SHAPE_WITH_TRAY = Shapes.or(SHAPE, Block.box(0.0D, -1.0D, 0.0D, 16.0D, 0.0D, 16.0D));
 
 	public CopperPotBlock(BlockBehaviour.Properties properties) {
-		super(DatagenModLoader.isRunningDataGen() ? properties.noLootTable() : properties); //TODO: help);
+		super(DatagenModLoader.isRunningDataGen() ? properties.noLootTable() : properties);
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(SUPPORT, CookingPotSupport.NONE).setValue(WATERLOGGED, false));
 	}
 
@@ -62,9 +61,9 @@ public class CopperPotBlock extends BaseEntityBlock implements SimpleWaterlogged
 					if (!player.getInventory().add(servingStack)) {
 						player.drop(servingStack, false);
 					}
-					level.playSound(null, pos, SoundEvents.ARMOR_EQUIP_GENERIC.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
+					level.playSound(null, pos, ModSounds.BLOCK_FOOD_TAKE_PORTION.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 				} else {
-					player.openMenu(cookingPotEntity, pos);
+					player.openMenu(cookingPotEntity);
 				}
 			}
 			return ItemInteractionResult.SUCCESS;
@@ -177,11 +176,19 @@ public class CopperPotBlock extends BaseEntityBlock implements SimpleWaterlogged
 	@Override
 	public int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos pos) {
 		BlockEntity tileEntity = level.getBlockEntity(pos);
-		if (tileEntity instanceof CopperPotBlockEntity) {
-			ItemStackHandler inventory = ((CopperPotBlockEntity) tileEntity).getInventory();
-			return MathUtils.calcRedstoneFromItemHandler(inventory);
+		if (!(tileEntity instanceof CopperPotBlockEntity pot)) return 0;
+
+		ItemStackHandler inventory = pot.getInventory();
+		float fullness = 0.0F;
+		for (int slot = 0; slot < inventory.getSlots(); slot++) {
+			ItemStack stack = inventory.getStackInSlot(slot);
+			if (stack.isEmpty()) continue;
+			int capacity = slot == CopperPotBlockEntity.MEAL_DISPLAY_SLOT
+					? CopperPotBlockEntity.getMealCapacity(stack)
+					: Math.min(inventory.getSlotLimit(slot), stack.getMaxStackSize());
+			fullness += Math.min(stack.getCount(), capacity) / (float) capacity;
 		}
-		return 0;
+		return fullness > 0.0F ? 1 + Mth.floor(fullness / inventory.getSlots() * 14.0F) : 0;
 	}
 
 	@Override

@@ -5,6 +5,7 @@ import com.sammy.minersdelight.setup.*;
 import net.minecraft.core.*;
 import net.minecraft.data.*;
 import net.minecraft.data.tags.*;
+import net.minecraft.world.level.biome.*;
 import net.neoforged.neoforge.common.*;
 import net.neoforged.neoforge.common.data.*;
 
@@ -20,6 +21,7 @@ public class MDBiomeTagDatagen extends BiomeTagsProvider {
     @SuppressWarnings("unchecked")
     @Override
     protected void addTags(HolderLookup.Provider pProvider) {
-        tag(MDTags.HAS_CAVE_CARROTS).addTags(Tags.Biomes.IS_HOT, Tags.Biomes.IS_DRY, Tags.Biomes.IS_PLAINS, Tags.Biomes.IS_FOREST);
+        tag(MDTags.HAS_CAVE_CARROTS).addTag(Tags.Biomes.IS_OVERWORLD);
+        tag(MDTags.WITHOUT_CAVE_CARROTS).add(Biomes.DEEP_DARK);
     }
 }

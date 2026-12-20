@@ -1,6 +1,10 @@
 {
-	"type": "farmersdelight:add_item",
+	"type": "neoforge:add_table",
 	"conditions": [
+		{
+			"condition": "neoforge:loot_table_id",
+			"loot_table_id": "minecraft:entities/bat"
+		},
 		{
 			"condition": "minecraft:inverted",
 			"term": {
@@ -36,17 +40,5 @@
 			"chance" : 0.5
 		}
 	],
-	"functions": [
-		{
-			"function": "minecraft:apply_bonus",
-			"enchantment": "minecraft:fortune",
-			"formula": "minecraft:binomial_with_bonus_count",
-			"parameters": {
-				"extra": 1,
-				"probability": 0.5714286
-			}
-		}
-	],
-	"item": "minersdelight:baked_bat_wing",
-	"count" : 1
+	"table": "minersdelight:entities/scavenging_cooked_bat_wing_knifeless"
 }

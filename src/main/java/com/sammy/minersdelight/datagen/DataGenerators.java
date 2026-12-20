@@ -10,7 +10,7 @@ import net.neoforged.neoforge.data.event.*;
 
 import java.util.concurrent.*;
 
-@EventBusSubscriber(modid = MinersDelightMod.MODID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = MinersDelightMod.MODID)
 public class DataGenerators {
 
     @SubscribeEvent

@@ -1,0 +1,55 @@
+{
+  "type": "minersdelight:wild_crop",
+  "config": {
+    "coarse_dirt_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:coarse_dirt"
+      }
+    },
+    "edge_plant_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dead_bush"
+      }
+    },
+    "flower_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minersdelight:gossypium",
+        "Properties": {
+          "stone": "false"
+        }
+      }
+    },
+    "ground_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dirt"
+      }
+    },
+    "max_inclusive": {
+      "absolute": -9
+    },
+    "min_inclusive": {
+      "absolute": -32
+    },
+    "rooted_dirt_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:rooted_dirt"
+      }
+    },
+    "spread_height": 1,
+    "spread_width": 7,
+    "state_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minersdelight:wild_cave_carrots",
+        "Properties": {
+          "stone": "false"
+        }
+      }
+    }
+  }
+}

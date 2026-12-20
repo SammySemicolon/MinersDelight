@@ -1,0 +1,56 @@
+{
+  "values": {
+    "minersdelight:baked_cod_stew_cup": {
+      "bowl_variant": "farmersdelight:baked_cod_stew"
+    },
+    "minersdelight:bat_soup_cup": {
+      "bowl_variant": "minersdelight:bat_soup"
+    },
+    "minersdelight:beef_stew_cup": {
+      "bowl_variant": "farmersdelight:beef_stew"
+    },
+    "minersdelight:beetroot_soup_cup": {
+      "bowl_variant": "minecraft:beetroot_soup"
+    },
+    "minersdelight:bone_broth_cup": {
+      "bowl_variant": "farmersdelight:bone_broth"
+    },
+    "minersdelight:cave_soup_cup": {
+      "bowl_variant": "minersdelight:cave_soup"
+    },
+    "minersdelight:chicken_soup_cup": {
+      "bowl_variant": "farmersdelight:chicken_soup"
+    },
+    "minersdelight:fish_stew_cup": {
+      "bowl_variant": "farmersdelight:fish_stew"
+    },
+    "minersdelight:hot_cocoa_cup": {
+      "bowl_variant": "farmersdelight:hot_cocoa",
+      "serving_cost": 1
+    },
+    "minersdelight:insect_stew_cup": {
+      "bowl_variant": "minersdelight:insect_stew"
+    },
+    "minersdelight:mushroom_stew_cup": {
+      "bowl_variant": "minecraft:mushroom_stew"
+    },
+    "minersdelight:noodle_soup_cup": {
+      "bowl_variant": "farmersdelight:noodle_soup"
+    },
+    "minersdelight:onion_soup_cup": {
+      "bowl_variant": "farmersdelight:onion_soup"
+    },
+    "minersdelight:pumpkin_soup_cup": {
+      "bowl_variant": "farmersdelight:pumpkin_soup"
+    },
+    "minersdelight:rabbit_stew_cup": {
+      "bowl_variant": "minecraft:rabbit_stew"
+    },
+    "minersdelight:suspicious_stew_cup": {
+      "bowl_variant": "minecraft:suspicious_stew"
+    },
+    "minersdelight:vegetable_soup_cup": {
+      "bowl_variant": "farmersdelight:vegetable_soup"
+    }
+  }
+}

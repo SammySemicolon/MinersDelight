@@ -17,7 +17,8 @@
 							"include": [
 								"minecraft:custom_name",
 								"farmersdelight:meal",
-								"farmersdelight:container"
+								"farmersdelight:container",
+								"minersdelight:full_serving_container"
 							],
 							"source": "block_entity"
 						}

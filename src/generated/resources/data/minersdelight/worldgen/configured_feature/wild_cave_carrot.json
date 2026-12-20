@@ -1,36 +1,55 @@
 {
   "type": "minersdelight:wild_crop",
   "config": {
-    "spread_height": 4,
-    "spread_width": 6,
-    "state_provider": {
-      "type": "minecraft:weighted_state_provider",
-      "entries": [
-        {
-          "data": {
-            "Name": "minecraft:cave_air"
-          },
-          "weight": 4
-        },
-        {
-          "data": {
-            "Name": "minersdelight:wild_cave_carrots",
-            "Properties": {
-              "stone": "false"
-            }
-          },
-          "weight": 3
-        },
-        {
-          "data": {
-            "Name": "minersdelight:gossypium",
-            "Properties": {
-              "stone": "false"
-            }
-          },
-          "weight": 1
+    "coarse_dirt_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:coarse_dirt"
+      }
+    },
+    "edge_plant_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dead_bush"
+      }
+    },
+    "flower_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minersdelight:gossypium",
+        "Properties": {
+          "stone": "false"
         }
-      ]
+      }
+    },
+    "ground_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dirt"
+      }
+    },
+    "max_inclusive": {
+      "absolute": 15
+    },
+    "min_inclusive": {
+      "absolute": -8
+    },
+    "rooted_dirt_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:rooted_dirt"
+      }
+    },
+    "spread_height": 1,
+    "spread_width": 7,
+    "state_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minersdelight:wild_cave_carrots",
+        "Properties": {
+          "stone": "false"
+        }
+      }
     }
   }
 }

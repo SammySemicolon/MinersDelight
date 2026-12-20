@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.25,
+  "ingredient": {
+    "item": "minersdelight:arthropod"
+  },
+  "result": {
+    "count": 1,
+    "id": "minersdelight:cooked_arthropod"
+  }
+}

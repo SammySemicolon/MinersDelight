@@ -2,31 +2,21 @@ package com.sammy.minersdelight.content.block;
 
 import com.sammy.minersdelight.setup.*;
 import net.minecraft.core.*;
+import net.minecraft.server.level.*;
 import net.minecraft.util.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
-import net.minecraft.world.phys.shapes.*;
-import vectorwing.farmersdelight.common.registry.*;
+import net.neoforged.neoforge.common.*;
+import net.neoforged.neoforge.common.util.*;
 
 public class CaveCarrotBlock extends CropBlock {
 
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 
-    private static final VoxelShape[] SHAPE_BY_AGE = new VoxelShape[]{
-            Block.box(0.0D, 0.0D, 0.0D, 16.0D, 2.0D, 16.0D),
-            Block.box(0.0D, 0.0D, 0.0D, 16.0D, 4.0D, 16.0D),
-            Block.box(0.0D, 0.0D, 0.0D, 16.0D, 6.0D, 16.0D),
-            Block.box(0.0D, 0.0D, 0.0D, 16.0D, 8.0D, 16.0D)};
-
     public CaveCarrotBlock(Properties pProperties) {
         super(pProperties);
-    }
-
-    @Override
-    protected boolean mayPlaceOn(BlockState pState, BlockGetter pLevel, BlockPos pPos) {
-        return pState.is(ModBlocks.RICH_SOIL.get());
     }
 
     @Override
@@ -52,5 +42,30 @@ public class CaveCarrotBlock extends CropBlock {
     @Override
     protected int getBonemealAgeIncrease(Level pLevel) {
         return Mth.nextInt(pLevel.random, 1, 2);
+    }
+
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        BlockPos soilPos = pos.below();
+        BlockState soilState = level.getBlockState(soilPos);
+        TriState decision = soilState.canSustainPlant(level, soilPos, Direction.UP, state);
+        return decision.isDefault() ? this.mayPlaceOn(soilState, level, soilPos) : decision.isTrue();
+    }
+
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!level.isAreaLoaded(pos, 1)) {
+            return;
+        }
+        int age = this.getAge(state);
+        if (age < this.getMaxAge()) {
+            float growthSpeed = getGrowthSpeed(state, level, pos);
+            if (CommonHooks.canCropGrow(level, pos, state,
+                    random.nextInt((int) (25.0F / growthSpeed) + 1) == 0)) {
+                BlockState grownState = this.getStateForAge(age + 1);
+                level.setBlock(pos, grownState, 2);
+                CommonHooks.fireCropGrowPost(level, pos, state);
+            }
+        }
     }
 }

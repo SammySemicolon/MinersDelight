@@ -1,11 +1,13 @@
 {
   "required": true,
   "package": "com.sammy.minersdelight.mixin",
-  "compatibilityLevel": "JAVA_17",
-  "refmap": "minersdelight.refmap.json",
+  "compatibilityLevel": "JAVA_21",
   "mixins": [
   ],
   "client": [
+    "client.GhostRecipeAccessor",
+    "client.RecipeBookComponentMixin",
+    "client.RecipeButtonMixin"
   ],
   "injectors": {
     "defaultRequire": 1

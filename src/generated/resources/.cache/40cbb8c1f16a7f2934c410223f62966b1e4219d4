@@ -1,2 +1,3 @@
-// 1.21.1	2025-07-04T17:47:08.1349209	Tags for minecraft:worldgen/biome mod id minersdelight
-47bdf4d403b4d34c3c8400d64cb3479153626054 data/minersdelight/tags/worldgen/biome/has_cave_carrots.json
+// 1.21.1	2026-10-02T23:18:54.2029037	Tags for minecraft:worldgen/biome mod id minersdelight
+96bd20d8ad8fcac164921732d498b4d098033ef3 data/minersdelight/tags/worldgen/biome/has_cave_carrots.json
+45e2314b6fbf2e847bd70c163e678e0e756a1640 data/minersdelight/tags/worldgen/biome/without_cave_carrots.json

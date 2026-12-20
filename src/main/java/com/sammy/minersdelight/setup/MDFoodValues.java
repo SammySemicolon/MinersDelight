@@ -6,7 +6,7 @@ import net.minecraft.world.food.*;
 import vectorwing.farmersdelight.common.registry.*;
 
 public class MDFoodValues {
-    public static final int POOR_DURATION = 200;    // 30 seconds
+    public static final int POOR_DURATION = 200;    // 10 seconds
     public static final int BRIEF_DURATION = 600;    // 30 seconds
     public static final int SHORT_DURATION = 1200;    // 1 minute
     public static final int MEDIUM_DURATION = 3600;    // 3 minutes
@@ -15,13 +15,13 @@ public class MDFoodValues {
     public static final FoodProperties CAVE_CARROT = new FoodProperties.Builder().nutrition(3).saturationModifier(0.25f).build();
     public static final FoodProperties BAKED_CAVE_CARROT = new FoodProperties.Builder().nutrition(5).saturationModifier(0.45f).build();
     public static final FoodProperties COPPER_CARROT = new FoodProperties.Builder().nutrition(3).saturationModifier(0.45f).effect(() -> new MobEffectInstance(MobEffects.POISON,BRIEF_DURATION, 0, false, false), 1f).build();
-    public static final FoodProperties PASTA_WITH_VEGGIEBALLS = new FoodProperties.Builder().nutrition(12).saturationModifier(1f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, MEDIUM_DURATION, 0, false, false), 1.0F).build();
+    public static final FoodProperties PASTA_WITH_VEGGIEBALLS = new FoodProperties.Builder().nutrition(12).saturationModifier(0.8f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, MEDIUM_DURATION, 0, false, false), 1.0F).build();
     public static final FoodProperties CAVE_SOUP = new FoodProperties.Builder().nutrition(10).saturationModifier(0.4f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, MEDIUM_DURATION, 0, false, false), 1.0F).build();
 
     public static final FoodProperties VEGAN_PATTY = new FoodProperties.Builder().nutrition(3).saturationModifier(0.15f).build();
     public static final FoodProperties VEGAN_HAMBURGER = new FoodProperties.Builder().nutrition(11).saturationModifier(0.8f).build();
     public static final FoodProperties VEGAN_WRAP = new FoodProperties.Builder().nutrition(10).saturationModifier(0.7f).build();
-    public static final FoodProperties VEGAN_STEAK_AND_POTATOES = new FoodProperties.Builder().nutrition(12).saturationModifier(0.6f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, MEDIUM_DURATION, 0, false, false), 1.0F).build();
+    public static final FoodProperties VEGAN_STEAK_AND_POTATOES = new FoodProperties.Builder().nutrition(12).saturationModifier(0.75f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, MEDIUM_DURATION, 0, false, false), 1.0F).build();
     public static final FoodProperties PLATE_OF_FAKE_MEATLOAF = new FoodProperties.Builder().nutrition(8).saturationModifier(0.65f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, SHORT_DURATION, 0, false, false), 1.0F).build();
 
     public static final FoodProperties MOSS = new FoodProperties.Builder().nutrition(1).saturationModifier(0.05f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, POOR_DURATION, 0, false, false), 1f).fast().build();
@@ -32,7 +32,7 @@ public class MDFoodValues {
     public static final FoodProperties CAVE_HAMBURGER = new FoodProperties.Builder().nutrition(12).saturationModifier(0.6f).build();
     public static final FoodProperties BAT_COOKIE = new FoodProperties.Builder().nutrition(1).saturationModifier(0.05f).fast().build();
     public static final FoodProperties IMPROVISED_BARBECUE_STICK = new FoodProperties.Builder().nutrition(7).saturationModifier(0.7f).fast().build();
-    public static final FoodProperties BAT_SOUP = new FoodProperties.Builder().nutrition(7).saturationModifier(0.45f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, MEDIUM_DURATION, 0, false, false), 1.0F).build();
+    public static final FoodProperties BAT_SOUP = new FoodProperties.Builder().nutrition(8).saturationModifier(0.6f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, MEDIUM_DURATION, 0, false, false), 1.0F).build();
 
     public static final FoodProperties SILVERFISH_EGGS = new FoodProperties.Builder().nutrition(1).saturationModifier(0.05f).build();
     public static final FoodProperties WEIRD_CAVIAR = new FoodProperties.Builder().nutrition(5).saturationModifier(0.15f).build();
@@ -42,9 +42,9 @@ public class MDFoodValues {
     public static final FoodProperties PLATE_OF_GLAZED_ARACHNID_LIMBS = new FoodProperties.Builder().nutrition(12).saturationModifier(0.8f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, LONG_DURATION, 0, false, false), 1.0F).build();
     public static final FoodProperties ARTHROPOD = new FoodProperties.Builder().nutrition(3).saturationModifier(0.15f).effect(() -> new MobEffectInstance(MobEffects.CONFUSION,BRIEF_DURATION, 0, false, false), 0.4F).build();
     public static final FoodProperties COOKED_ARTHROPOD = new FoodProperties.Builder().nutrition(5).saturationModifier(0.15f).build();
-    public static final FoodProperties INSECT_SANDWICH = new FoodProperties.Builder().nutrition(10).saturationModifier(0.55f).build();
+    public static final FoodProperties INSECT_SANDWICH = new FoodProperties.Builder().nutrition(13).saturationModifier(0.7f).build();
     public static final FoodProperties INSECT_WRAP = new FoodProperties.Builder().nutrition(12).saturationModifier(0.55f).build();
-    public static final FoodProperties INSECT_STEW = new FoodProperties.Builder().nutrition(8).saturationModifier(0.45f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, SHORT_DURATION, 0, false, false), 1.0F).build();
+    public static final FoodProperties INSECT_STEW = new FoodProperties.Builder().nutrition(10).saturationModifier(0.6f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, SHORT_DURATION, 0, false, false), 1.0F).build();
     public static final FoodProperties SEASONED_ARTHROPODS = new FoodProperties.Builder().nutrition(14).saturationModifier(0.75f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, SHORT_DURATION, 0, false, false), 1.0F).build();
 
     public static final FoodProperties CRUNCHY_BAR = new FoodProperties.Builder().nutrition(7).saturationModifier(0.45f).build();
@@ -60,12 +60,11 @@ public class MDFoodValues {
     public static final FoodProperties SQUID_SANDWICH = new FoodProperties.Builder().nutrition(10).saturationModifier(0.45f).build();
     public static final FoodProperties TAKOYAKI = new FoodProperties.Builder().nutrition(12).saturationModifier(0.55f).build();
     public static final FoodProperties BOWL_OF_STUFFED_SQUID = new FoodProperties.Builder().nutrition(10).saturationModifier(0.8f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, LONG_DURATION, 0, false, false), 1.0F).build();
-    public static final FoodProperties GLOW_INK_PASTA = new FoodProperties.Builder().nutrition(14).saturationModifier(1.1f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, LONG_DURATION, 0, false, false), 1.0F).effect(() -> new MobEffectInstance(MobEffects.GLOWING, 1800, 0, false, false), 1.0F).build();
+    public static final FoodProperties GLOW_INK_PASTA = new FoodProperties.Builder().nutrition(14).saturationModifier(0.8f).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, LONG_DURATION, 0, false, false), 1.0F).effect(() -> new MobEffectInstance(MobEffects.GLOWING, 1800, 0, false, false), 1.0F).build();
 
-    //Not really sure how to get the values for these with the comfort effect included
-    public static final FoodProperties BEETROOT_SOUP = new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, MEDIUM_DURATION, 0, false, false), 1.0F).build();
-    public static final FoodProperties MUSHROOM_STEW = new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, MEDIUM_DURATION, 0, false, false), 1.0F).build();
-    public static final FoodProperties RABBIT_STEW = new FoodProperties.Builder().nutrition(10).saturationModifier(0.6F).effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, LONG_DURATION, 0, false, false), 1.0F).build();
+    public static final FoodProperties BEETROOT_SOUP = Foods.BEETROOT_SOUP;
+    public static final FoodProperties MUSHROOM_STEW = Foods.MUSHROOM_STEW;
+    public static final FoodProperties RABBIT_STEW = Foods.RABBIT_STEW;
 
     public static FoodProperties createCupFoodProperties(FoodProperties foodProperties) {
         int foodLevel = foodProperties.nutrition();

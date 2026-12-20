@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "minersdelight:item/powder_snow_cup"
-  }
-}

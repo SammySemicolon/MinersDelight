@@ -4,6 +4,7 @@ package com.sammy.minersdelight.content.block.copper_pot;
 import com.mojang.datafixers.util.Pair;
 import com.sammy.minersdelight.setup.MDBlocks;
 import com.sammy.minersdelight.setup.MDItems;
+import com.sammy.minersdelight.setup.MDDataMaps;
 import com.sammy.minersdelight.setup.MDMenuTypes;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -18,7 +19,7 @@ import net.minecraft.world.inventory.RecipeBookType;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -30,13 +31,16 @@ import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.block.entity.container.CookingPotMealSlot;
 import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
+import vectorwing.farmersdelight.common.tag.ModTags;
 
 import java.util.Objects;
 
 public class CopperPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotRecipe>
 {
-	//TODO: update this
 	public static final ResourceLocation EMPTY_CONTAINER_SLOT_CUP = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "item/empty_container_slot_bowl");
+	public static final int INDEX_MEAL = 4;
+	public static final int INDEX_CONTAINER = 5;
+	public static final int INDEX_OUTPUT = 6;
 
 	public final CopperPotBlockEntity blockEntity;
 	public final ItemStackHandler inventory;
@@ -67,10 +71,10 @@ public class CopperPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotRecip
 		}
 
 		// Meal Display
-		this.addSlot(new CookingPotMealSlot(inventory, 4, 115, 28));
+		this.addSlot(new CookingPotMealSlot(inventory, INDEX_MEAL, 115, 28));
 
-		// Cup Input
-		this.addSlot(new SlotItemHandler(inventory, 5, 83, 56)
+		// Container Input
+		this.addSlot(new SlotItemHandler(inventory, INDEX_CONTAINER, 83, 56)
 		{
 			@OnlyIn(Dist.CLIENT)
 			public Pair<ResourceLocation, ResourceLocation> getNoItemIcon() {
@@ -78,8 +82,8 @@ public class CopperPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotRecip
 			}
 		});
 
-		// Bowl Output
-		this.addSlot(new CopperPotResultSlot(playerInventory.player, blockEntity, inventory, 6, 115, 56));
+		// Serving Output
+		this.addSlot(new CopperPotResultSlot(playerInventory.player, blockEntity, inventory, INDEX_OUTPUT, 115, 56));
 
 		// Main Player Inventory
 		int startPlayerInvY = startY * 4 + 12;
@@ -119,26 +123,23 @@ public class CopperPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotRecip
 
 	@Override
 	public ItemStack quickMoveStack(Player playerIn, int index) {
-		int indexMealDisplay = 4;
-		int indexContainerInput = 5;
-		int indexOutput = 6;
-		int startPlayerInv = indexOutput + 1;
+		int startPlayerInv = INDEX_OUTPUT + 1;
 		int endPlayerInv = startPlayerInv + 36;
 		ItemStack itemstack = ItemStack.EMPTY;
 		Slot slot = this.slots.get(index);
 		if (slot.hasItem()) {
 			ItemStack itemstack1 = slot.getItem();
 			itemstack = itemstack1.copy();
-			if (index == indexOutput) {
+			if (index == INDEX_OUTPUT) {
 				if (!this.moveItemStackTo(itemstack1, startPlayerInv, endPlayerInv, true)) {
 					return ItemStack.EMPTY;
 				}
-			} else if (index > indexOutput) {
-				if ((itemstack1.getItem() == Items.BOWL || itemstack1.getItem() == MDItems.COPPER_CUP.get()) && !this.moveItemStackTo(itemstack1, indexContainerInput, indexContainerInput + 1, false)) {
-					return ItemStack.EMPTY;
-				} else if (!this.moveItemStackTo(itemstack1, 0, indexMealDisplay, false)) {
-					return ItemStack.EMPTY;
-				} else if (!this.moveItemStackTo(itemstack1, indexContainerInput, indexOutput, false)) {
+			} else if (index > INDEX_OUTPUT) {
+				if (isServingContainer(itemstack1)) {
+					if (!this.moveItemStackTo(itemstack1, INDEX_CONTAINER, INDEX_OUTPUT, false)) {
+						return ItemStack.EMPTY;
+					}
+				} else if (!this.moveItemStackTo(itemstack1, 0, INDEX_MEAL, false)) {
 					return ItemStack.EMPTY;
 				}
 			} else if (!this.moveItemStackTo(itemstack1, startPlayerInv, endPlayerInv, false)) {
@@ -160,6 +161,10 @@ public class CopperPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotRecip
 		return itemstack;
 	}
 
+	private boolean isServingContainer(ItemStack stack) {
+		return stack.is(MDItems.COPPER_CUP.get()) || stack.is(ModTags.Items.SERVING_CONTAINERS) || blockEntity.isContainerValid(stack);
+	}
+
 	@OnlyIn(Dist.CLIENT)
 	public int getCookProgressionScaled() {
 		int i = this.cookingPotData.get(0);
@@ -174,7 +179,7 @@ public class CopperPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotRecip
 
 	@Override
 	public void fillCraftSlotsStackedContents(StackedContents helper) {
-		for (int i = 0; i < inventory.getSlots(); i++) {
+		for (int i = 0; i < INDEX_MEAL; i++) {
 			helper.accountSimpleStack(inventory.getStackInSlot(i));
 		}
 	}
@@ -187,13 +192,17 @@ public class CopperPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotRecip
 	}
 
 	@Override
-	public boolean recipeMatches(RecipeHolder recipeHolder) {
-		return recipeHolder.value().matches(blockEntity.createFakeRecipeWrapper(), level);
+	public boolean recipeMatches(RecipeHolder<CookingPotRecipe> recipeHolder) {
+		if (!MDDataMaps.isCopperPotRecipeAllowed(recipeHolder, level.registryAccess())) {
+			return false;
+		}
+		Recipe<RecipeWrapper> recipe = recipeHolder.value();
+		return recipe.matches(blockEntity.createFakeRecipeWrapper(), level);
 	}
 
 	@Override
 	public int getResultSlotIndex() {
-		return 5;
+		return INDEX_MEAL;
 	}
 
 	@Override

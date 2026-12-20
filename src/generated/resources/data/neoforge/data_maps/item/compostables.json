@@ -8,6 +8,9 @@
     },
     "minersdelight:gossypium": {
       "chance": 0.3
+    },
+    "minersdelight:wild_cave_carrots": {
+      "chance": 0.65
     }
   }
 }

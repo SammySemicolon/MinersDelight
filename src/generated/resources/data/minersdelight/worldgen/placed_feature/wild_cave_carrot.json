@@ -2,24 +2,55 @@
   "feature": "minersdelight:wild_cave_carrot",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 24
+      "type": "minersdelight:regional_rarity",
+      "chance": 31,
+      "noise": "minersdelight:cave_crop_regions"
+    },
+    {
+      "type": "minecraft:in_square"
     },
     {
       "type": "minecraft:height_range",
       "height": {
         "type": "minecraft:uniform",
         "max_inclusive": {
-          "absolute": 48
+          "absolute": 15
         },
         "min_inclusive": {
-          "above_bottom": 12
+          "absolute": -8
         }
       }
     },
     {
-      "type": "minecraft:count_on_every_layer",
-      "count": 5
+      "type": "minecraft:environment_scan",
+      "direction_of_search": "down",
+      "max_steps": 32,
+      "target_condition": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:cave_air"
+            ]
+          },
+          {
+            "type": "minecraft:matching_block_tag",
+            "offset": [
+              0,
+              -1,
+              0
+            ],
+            "tag": "minersdelight:cave_carrot_ground_replaceables"
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:surface_relative_threshold_filter",
+      "heightmap": "WORLD_SURFACE_WG",
+      "max_inclusive": -12
     },
     {
       "type": "minecraft:biome"

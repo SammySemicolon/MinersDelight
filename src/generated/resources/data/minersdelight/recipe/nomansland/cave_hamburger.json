@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/bread"
+    },
+    [
+      {
+        "item": "minersdelight:crunchy_bar"
+      },
+      {
+        "item": "minersdelight:vegan_patty"
+      }
+    ],
+    {
+      "item": "minersdelight:smoked_bat_wing"
+    },
+    [
+      {
+        "item": "minersdelight:baked_tentacles"
+      },
+      {
+        "tag": "nomansland:edible_mushrooms"
+      }
+    ],
+    [
+      {
+        "item": "minersdelight:baked_tentacles"
+      },
+      {
+        "tag": "nomansland:edible_mushrooms"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "minersdelight:cave_hamburger"
+  }
+}

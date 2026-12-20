@@ -9,20 +9,14 @@
     {
       "item": {
         "count": 1,
-        "id": "minersdelight:gossypium"
-      }
-    },
-    {
-      "chance": 0.5,
-      "item": {
-        "count": 1,
-        "id": "minersdelight:gossypium"
-      }
-    },
-    {
-      "item": {
-        "count": 1,
         "id": "minersdelight:cave_carrot"
+      }
+    },
+    {
+      "chance": 0.75,
+      "item": {
+        "count": 1,
+        "id": "minersdelight:gossypium"
       }
     },
     {
@@ -33,7 +27,13 @@
       }
     }
   ],
-  "tool": {
-    "tag": "c:tools/shear"
-  }
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "shears_dig"
+    },
+    {
+      "tag": "c:tools/shear"
+    }
+  ]
 }

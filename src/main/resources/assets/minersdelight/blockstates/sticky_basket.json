@@ -1,58 +1,58 @@
 {
   "variants": {
-    "facing=down,waterlogged=false": {
+    "facing=down,webbed=true": {
       "model": "minersdelight:block/web_sticky_basket",
       "x": 180
     },
-    "facing=down,waterlogged=true": {
+    "facing=down,webbed=false": {
       "model": "minersdelight:block/sticky_basket",
       "x": 180
     },
 
-    "facing=up,waterlogged=false": {
+    "facing=up,webbed=true": {
       "model": "minersdelight:block/web_sticky_basket"
     },
-    "facing=up,waterlogged=true": {
+    "facing=up,webbed=false": {
       "model": "minersdelight:block/sticky_basket"
     },
 
-    "facing=north,waterlogged=false": {
+    "facing=north,webbed=true": {
       "model": "minersdelight:block/web_sticky_basket",
       "x": 90
     },
-    "facing=north,waterlogged=true": {
+    "facing=north,webbed=false": {
       "model": "minersdelight:block/sticky_basket",
       "x": 90
     },
 
-    "facing=south,waterlogged=false": {
+    "facing=south,webbed=true": {
       "model": "minersdelight:block/web_sticky_basket",
       "x": 90,
       "y": 180
     },
-    "facing=south,waterlogged=true": {
+    "facing=south,webbed=false": {
       "model": "minersdelight:block/sticky_basket",
       "x": 90,
       "y": 180
     },
 
-    "facing=west,waterlogged=false": {
+    "facing=west,webbed=true": {
       "model": "minersdelight:block/web_sticky_basket",
       "x": 90,
       "y": 270
     },
-    "facing=west,waterlogged=true": {
+    "facing=west,webbed=false": {
       "model": "minersdelight:block/sticky_basket",
       "x": 90,
       "y": 270
     },
 
-    "facing=east,waterlogged=false": {
+    "facing=east,webbed=true": {
       "model": "minersdelight:block/web_sticky_basket",
       "x": 90,
       "y": 90
     },
-    "facing=east,waterlogged=true": {
+    "facing=east,webbed=false": {
       "model": "minersdelight:block/sticky_basket",
       "x": 90,
       "y": 90

@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "c:vegetables/cave_carrot"
+    },
+    {
+      "tag": "nomansland:edible_mushrooms"
+    },
+    {
+      "tag": "nomansland:edible_mushrooms"
+    },
+    {
+      "tag": "nomansland:edible_mushrooms"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "minersdelight:cave_soup"
+  }
+}

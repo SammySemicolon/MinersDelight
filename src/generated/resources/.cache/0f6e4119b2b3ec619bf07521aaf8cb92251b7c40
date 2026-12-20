@@ -1,12 +1,16 @@
-// 1.21.1	2026-04-26T19:11:17.9373634	MD Block Tags
-4215d6d90a24ecb92b122287db1c6ea646298d53 data/farmersdelight/tags/block/compost_activators.json
+// 1.21.1	2026-12-17T18:19:04.4054172	MD Block Tags
+49318eb2a026cc66f8f3e3cf3f79c99d329f74dd data/c/tags/block/crops/cave_carrot.json
+b3700429631a7275d147d61f3d29734ef2f94e25 data/c/tags/block/storage_blocks.json
+d5e374f87e561fe4ab2b441d5d1facf5ac5f0e07 data/c/tags/block/storage_blocks/cave_carrot.json
 da2c85d95615081dffbbfed308281e7126f19e08 data/farmersdelight/tags/block/feasts.json
 da2c85d95615081dffbbfed308281e7126f19e08 data/farmersdelight/tags/block/mineable/knife.json
-db5170712b34223c5895eccdd8ac4f4abb9a93ad data/farmersdelight/tags/block/wild_crops.json
-49318eb2a026cc66f8f3e3cf3f79c99d329f74dd data/forge/tags/block/crops/cave_carrot.json
+4215d6d90a24ecb92b122287db1c6ea646298d53 data/farmersdelight/tags/block/wild_crops.json
 49318eb2a026cc66f8f3e3cf3f79c99d329f74dd data/minecraft/tags/block/crops.json
 5c75eb11db431f517d8fa6e7bf55a445e9c4d861 data/minecraft/tags/block/flower_pots.json
 a9de8c0d4fb9c00d3fbce3ac09dd05bf0f8e76a9 data/minecraft/tags/block/mineable/axe.json
 d0df64cbd2d1200e6dd03c6e7845218d13a15665 data/minecraft/tags/block/mineable/pickaxe.json
-4215d6d90a24ecb92b122287db1c6ea646298d53 data/minecraft/tags/block/small_flowers.json
+db5170712b34223c5895eccdd8ac4f4abb9a93ad data/minecraft/tags/block/small_flowers.json
+ae116ababbd7e25c06ecf8ba7d9c6c0af5e3fbd0 data/minersdelight/tags/block/cave_carrot_ground_replaceables.json
+c23fc1ef8ba12d72d547766e878ad8eaa3bd5033 data/minersdelight/tags/block/cave_carrot_plantable_on.json
 1d615aceade7e2969f0402a216a30f5be3ff93d8 data/minersdelight/tags/block/infested_blocks.json
+46c5d71ae99e4a351f40edeb3dfa258e3835c542 data/minersdelight/tags/block/milk_cauldrons.json

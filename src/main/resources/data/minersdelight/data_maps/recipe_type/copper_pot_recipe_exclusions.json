@@ -1,0 +1,9 @@
+{
+  "values": {
+    "farmersdelight:cooking": {
+      "#farmersdelight:feasts": true,
+      "mynethersdelight:cooking/giant_tentacles": true,
+      "tuttasdelights:cooking/ancient_boiled_egg": true
+    }
+  }
+}

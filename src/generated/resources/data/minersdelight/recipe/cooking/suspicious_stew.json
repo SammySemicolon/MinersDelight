@@ -1,0 +1,20 @@
+{
+  "type": "minersdelight:copper_pot_cooking",
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "minecraft:red_mushroom"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "tag": "minecraft:small_flowers"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "minecraft:suspicious_stew"
+  }
+}

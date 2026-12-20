@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.25,
+  "ingredient": {
+    "item": "minersdelight:arthropod"
+  },
+  "result": {
+    "count": 1,
+    "id": "minersdelight:cooked_arthropod"
+  }
+}

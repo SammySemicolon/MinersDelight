@@ -2,6 +2,19 @@
 	"type": "farmersdelight:add_item",
 	"conditions": [
 		{
+			"condition": "minecraft:any_of",
+			"terms": [
+				{
+					"condition": "neoforge:loot_table_id",
+					"loot_table_id": "minecraft:entities/spider"
+				},
+				{
+					"condition": "neoforge:loot_table_id",
+					"loot_table_id": "minecraft:entities/cave_spider"
+				}
+			]
+		},
+		{
 			"condition": "minecraft:entity_properties",
 			"entity": "attacker",
 			"predicate": {

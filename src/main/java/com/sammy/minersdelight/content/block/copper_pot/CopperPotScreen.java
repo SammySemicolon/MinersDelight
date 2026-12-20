@@ -2,6 +2,7 @@ package com.sammy.minersdelight.content.block.copper_pot;
 
 import com.mojang.blaze3d.systems.*;
 import com.sammy.minersdelight.*;
+import com.sammy.minersdelight.content.data.*;
 import net.minecraft.*;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.components.*;
@@ -29,7 +30,10 @@ public class CopperPotScreen extends AbstractContainerScreen<CopperPotMenu> impl
 	private static final Rectangle PROGRESS_ARROW = new Rectangle(78, 27, 0, 17);
 
 	private final CopperPotRecipeBookComponent recipeBookComponent = new CopperPotRecipeBookComponent();
+	private final CopperPotServingDisplay.CycleState resultDisplayCycle = new CopperPotServingDisplay.CycleState();
 	private boolean widthTooNarrow;
+	private boolean resultDisplayPaused;
+	private int resultDisplayIndex;
 
 	public CopperPotScreen(CopperPotMenu screenContainer, Inventory inv, Component titleIn) {
 		super(screenContainer, inv, titleIn);
@@ -65,15 +69,23 @@ public class CopperPotScreen extends AbstractContainerScreen<CopperPotMenu> impl
 
 	@Override
 	public void render(GuiGraphics graphics, final int mouseX, final int mouseY, float partialTicks) {
-		this.renderBackground(graphics, mouseX, mouseY, partialTicks);
-
+		Slot mealDisplaySlot = this.menu.slots.get(CopperPotBlockEntity.MEAL_DISPLAY_SLOT);
+		Slot containerSlot = this.menu.slots.get(CopperPotBlockEntity.CONTAINER_SLOT);
+		this.resultDisplayPaused = this.isHovering(mealDisplaySlot.x, mealDisplaySlot.y, 16, 16, mouseX, mouseY)
+				|| this.isHovering(containerSlot.x, containerSlot.y, 16, 16, mouseX, mouseY) || hasControlDown();
+		this.resultDisplayIndex = this.resultDisplayCycle.getDisplayedIndex(this.resultDisplayPaused);
+		int ghostDisplayIndex = this.resultDisplayIndex;
+		ItemStack mealStack = mealDisplaySlot.getItem();
+		if (!mealStack.isEmpty() && BowlConversionDataMap.getBowlVariant(mealStack).isPresent()) {
+			ghostDisplayIndex = ItemStack.isSameItemSameComponents(this.getDisplayedMeal(mealStack), mealStack) ? 0 : 1;
+		}
 		if (this.recipeBookComponent.isVisible() && this.widthTooNarrow) {
-			this.renderBg(graphics, partialTicks, mouseX, mouseY);
+			this.renderBackground(graphics, mouseX, mouseY, partialTicks);
 			this.recipeBookComponent.render(graphics, mouseX, mouseY, partialTicks);
 		} else {
-			this.recipeBookComponent.render(graphics, mouseX, mouseY, partialTicks);
 			super.render(graphics, mouseX, mouseY, partialTicks);
-			this.recipeBookComponent.renderGhostRecipe(graphics, this.leftPos, this.topPos, false, partialTicks);
+			this.recipeBookComponent.render(graphics, mouseX, mouseY, partialTicks);
+			this.recipeBookComponent.renderGhostRecipe(graphics, this.leftPos, this.topPos, false, partialTicks, this.resultDisplayPaused, ghostDisplayIndex);
 		}
 
 		this.renderMealDisplayTooltip(graphics, mouseX, mouseY);
@@ -81,25 +93,63 @@ public class CopperPotScreen extends AbstractContainerScreen<CopperPotMenu> impl
 		this.recipeBookComponent.renderTooltip(graphics, this.leftPos, this.topPos, mouseX, mouseY);
 	}
 
+	@Override
+	protected void renderSlotContents(GuiGraphics graphics, ItemStack stack, Slot slot, @Nullable String countString) {
+		if (slot.index == CopperPotBlockEntity.MEAL_DISPLAY_SLOT && !stack.isEmpty()) {
+			super.renderSlotContents(graphics, this.getDisplayedMeal(stack), slot, countString);
+			return;
+		}
+		super.renderSlotContents(graphics, stack, slot, countString);
+	}
+
+	private ItemStack getDisplayedMeal(ItemStack mealStack) {
+		Optional<ItemStack> bowlVariant = BowlConversionDataMap.getBowlVariant(mealStack);
+		int servingCost = BowlConversionDataMap.getServingCost(mealStack);
+		if (bowlVariant.isEmpty() || mealStack.getCount() < servingCost) {
+			return mealStack;
+		}
+
+		ItemStack containerStack = this.menu.inventory.getStackInSlot(CopperPotBlockEntity.CONTAINER_SLOT);
+		if (!containerStack.isEmpty()) {
+			ItemStack serving = this.menu.blockEntity.getServing(containerStack);
+			if (!serving.isEmpty()) {
+				return ItemStack.isSameItemSameComponents(serving, mealStack) ? mealStack : serving.copyWithCount(mealStack.getCount() / servingCost);
+			}
+		}
+		return this.resultDisplayIndex == 0
+				? mealStack
+				: bowlVariant.get().copyWithCount(mealStack.getCount() / servingCost);
+	}
+
 	private void renderHeatIndicatorTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
 		if (this.isHovering(HEAT_ICON.x, HEAT_ICON.y, HEAT_ICON.width, HEAT_ICON.height, mouseX, mouseY)) {
-			String key = "container.cooking_pot." + (this.menu.isHeated() ? "heated" : "not_heated");
-			graphics.renderTooltip(this.font, TextUtils.getTranslation(key), mouseX, mouseY);
+			String key = "cooking_pot." + (this.menu.isHeated() ? "heated" : "not_heated");
+			graphics.renderTooltip(this.font, TextUtils.container(key), mouseX, mouseY);
 		}
 	}
 
 	protected void renderMealDisplayTooltip(GuiGraphics gui, int mouseX, int mouseY) {
 		if (this.minecraft != null && this.minecraft.player != null && this.menu.getCarried().isEmpty() && this.hoveredSlot != null && this.hoveredSlot.hasItem()) {
-			if (this.hoveredSlot.index == 6) {
+			if (this.hoveredSlot.index == CopperPotBlockEntity.MEAL_DISPLAY_SLOT) {
 				List<Component> tooltip = new ArrayList<>();
 
-				ItemStack mealStack = this.hoveredSlot.getItem();
+				ItemStack mealStack = this.getDisplayedMeal(this.hoveredSlot.getItem());
 				tooltip.add(((MutableComponent) mealStack.getItem().getDescription()).withStyle(mealStack.getRarity().getStyleModifier()));
+				ItemStack storedMeal = this.hoveredSlot.getItem();
+				boolean displayBowl = !ItemStack.isSameItemSameComponents(mealStack, storedMeal);
+				tooltip.add(Component.translatable(displayBowl ? "tooltip.minersdelight.copper_pot.full_servings"
+						: "tooltip.minersdelight.copper_pot.cups", mealStack.getCount()).withStyle(ChatFormatting.GRAY));
+				int remainingPortions = displayBowl ? storedMeal.getCount() % BowlConversionDataMap.getServingCost(storedMeal) : 0;
+				if (remainingPortions > 0) {
+					tooltip.add(Component.translatable("tooltip.minersdelight.copper_pot.remaining_cups", remainingPortions).withStyle(ChatFormatting.GRAY));
+				}
 
-				ItemStack containerStack = this.menu.blockEntity.getContainer();
-				String container = !containerStack.isEmpty() ? containerStack.getItem().getDescription().getString() : "";
-
-				tooltip.add(TextUtils.getTranslation("container.cooking_pot.served_on", container).withStyle(ChatFormatting.GRAY));
+				ItemStack containerStack = displayBowl ? this.menu.blockEntity.getFullServingContainer(mealStack)
+						: this.menu.blockEntity.getContainer();
+				if (!containerStack.isEmpty()) {
+					String container = containerStack.getItem().getDescription().getString();
+					tooltip.add(TextUtils.container("cooking_pot.served_on", container).withStyle(ChatFormatting.GRAY));
+				}
 
 				gui.renderComponentTooltip(font, tooltip, mouseX, mouseY);
 			} else {
@@ -164,12 +214,6 @@ public class CopperPotScreen extends AbstractContainerScreen<CopperPotMenu> impl
 	public void recipesUpdated() {
 		this.recipeBookComponent.recipesUpdated();
 	}
-
-//	@Override
-//	public void removed() {
-//		this.recipeBookComponent.removed();
-//		super.removed();
-//	}
 
 	@Override
 	@Nonnull

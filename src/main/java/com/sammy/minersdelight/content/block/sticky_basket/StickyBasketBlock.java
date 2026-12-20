@@ -4,21 +4,29 @@ import com.google.common.collect.*;
 import com.mojang.serialization.*;
 import com.sammy.minersdelight.setup.*;
 import net.minecraft.core.*;
+import net.minecraft.network.chat.*;
+import net.minecraft.server.level.*;
+import net.minecraft.sounds.*;
+import net.minecraft.util.*;
 import net.minecraft.world.*;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
+import net.minecraft.world.level.gameevent.*;
 import net.minecraft.world.level.material.*;
 import net.minecraft.world.level.pathfinder.*;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
+import net.neoforged.neoforge.common.*;
+import vectorwing.farmersdelight.common.utility.ItemUtils;
 
 import javax.annotation.*;
 
@@ -29,6 +37,9 @@ public class StickyBasketBlock extends BaseEntityBlock implements SimpleWaterlog
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final BooleanProperty ENABLED = BlockStateProperties.ENABLED;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+    public static final BooleanProperty WEBBED = BooleanProperty.create("webbed");
+
+    private static final int WEB_REPAIR_DELAY = 200;
 
     public static final VoxelShape OUT_SHAPE = Shapes.block();
     public static final VoxelShape RENDER_SHAPE = box(1.0D, 1.0D, 1.0D, 15.0D, 15.0D, 15.0D);
@@ -48,7 +59,7 @@ public class StickyBasketBlock extends BaseEntityBlock implements SimpleWaterlog
 
     public StickyBasketBlock(BlockBehaviour.Properties properties) {
         super(properties);
-        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.UP).setValue(WATERLOGGED, false));
+        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.UP).setValue(WATERLOGGED, false).setValue(WEBBED, true));
     }
 
     @Override
@@ -73,11 +84,34 @@ public class StickyBasketBlock extends BaseEntityBlock implements SimpleWaterlog
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, ENABLED, WATERLOGGED);
+        builder.add(FACING, ENABLED, WATERLOGGED, WEBBED);
+    }
+
+    @Override
+    public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                           Player player, InteractionHand hand, BlockHitResult hit) {
+        if (state.getValue(WEBBED) && ItemUtils.isValidTool(stack, ItemAbilities.SHEARS_HARVEST, Tags.Items.TOOLS_SHEAR)) {
+            if (!level.isClientSide) {
+                disableWeb(state, level, pos);
+                stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+                level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.gameEvent(player, GameEvent.SHEAR, pos);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (state.getValue(WEBBED)) {
+            displayTooStickyMessage(level, player);
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (state.getValue(WEBBED)) {
+            displayTooStickyMessage(level, player);
+            return InteractionResult.FAIL;
+        }
         if (!level.isClientSide) {
             BlockEntity tileEntity = level.getBlockEntity(pos);
             if (tileEntity instanceof StickyBasketBlockEntity) {
@@ -85,6 +119,15 @@ public class StickyBasketBlock extends BaseEntityBlock implements SimpleWaterlog
             }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    private static void displayTooStickyMessage(Level level, Player player) {
+        if (level.isClientSide) {
+            player.displayClientMessage(
+                    Component.translatable("block.minersdelight.sticky_basket.too_sticky"),
+                    true
+            );
+        }
     }
 
     @Override
@@ -106,7 +149,7 @@ public class StickyBasketBlock extends BaseEntityBlock implements SimpleWaterlog
             if (livingEntity instanceof Player player && player.isCrouching()) {
                 return;
             }
-            if (!pState.getValue(WATERLOGGED)) {
+            if (pState.getValue(WEBBED)) {
                 Vec3 friction = new Vec3(0.25F, 0.05F, 0.25F);
                 if (livingEntity.hasEffect(MobEffects.WEAVING)) {
                     friction = new Vec3(0.5F, 0.25F, 0.5F);
@@ -129,6 +172,63 @@ public class StickyBasketBlock extends BaseEntityBlock implements SimpleWaterlog
     @Override
     public FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    }
+
+    @Override
+    public boolean placeLiquid(LevelAccessor level, BlockPos pos, BlockState state, FluidState fluidState) {
+        boolean placed = SimpleWaterloggedBlock.super.placeLiquid(level, pos, state, fluidState);
+        if (placed) {
+            disableWeb(level.getBlockState(pos), level, pos);
+        }
+        return placed;
+    }
+
+    @Override
+    public ItemStack pickupBlock(@Nullable Player player, LevelAccessor level, BlockPos pos, BlockState state) {
+        ItemStack result = SimpleWaterloggedBlock.super.pickupBlock(player, level, pos, state);
+        if (!result.isEmpty()) {
+            scheduleWebRepair(level, pos, level.getBlockState(pos));
+        }
+        return result;
+    }
+
+    private void disableWeb(BlockState state, LevelAccessor level, BlockPos pos) {
+        if (state.getValue(WEBBED)) {
+            state = state.setValue(WEBBED, false);
+            level.setBlock(pos, state, 3);
+        }
+        scheduleWebRepair(level, pos, state);
+    }
+
+    void scheduleWebRepair(LevelAccessor level, BlockPos pos, BlockState state) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity instanceof StickyBasketBlockEntity stickyBasket) {
+            if (!state.getValue(WEBBED) && !state.getValue(WATERLOGGED) && !stickyBasket.isInventoryOpen()) {
+                stickyBasket.setWebRepairTime(level.getLevelData().getGameTime() + WEB_REPAIR_DELAY);
+                level.scheduleTick(pos, this, WEB_REPAIR_DELAY);
+            } else {
+                stickyBasket.setWebRepairTime(-1);
+            }
+        }
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity instanceof StickyBasketBlockEntity stickyBasket) {
+            if (!state.getValue(WEBBED) && !state.getValue(WATERLOGGED) && !stickyBasket.isInventoryOpen()) {
+                long remainingTime = stickyBasket.getWebRepairTime() - level.getGameTime();
+                if (remainingTime > 0) {
+                    level.scheduleTick(pos, this, (int) remainingTime);
+                    return;
+                }
+                stickyBasket.setWebRepairTime(-1);
+                level.setBlock(pos, state.setValue(WEBBED, true), 3);
+                level.playSound(null, pos, SoundEvents.COBWEB_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            } else {
+                stickyBasket.setWebRepairTime(-1);
+            }
+        }
     }
 
     // --- HOPPER STUFF ---
@@ -156,7 +256,11 @@ public class StickyBasketBlock extends BaseEntityBlock implements SimpleWaterlog
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         FluidState fluid = context.getLevel().getFluidState(context.getClickedPos());
-        return this.defaultBlockState().setValue(FACING, context.getNearestLookingDirection().getOpposite()).setValue(WATERLOGGED, fluid.getType() == Fluids.WATER);
+        boolean waterlogged = fluid.getType() == Fluids.WATER;
+        return this.defaultBlockState()
+                .setValue(FACING, context.getNearestLookingDirection().getOpposite())
+                .setValue(WATERLOGGED, waterlogged)
+                .setValue(WEBBED, !waterlogged);
     }
 
     @Override
